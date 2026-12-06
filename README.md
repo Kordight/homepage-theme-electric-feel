@@ -1,8 +1,8 @@
-# KSP2 Flight HUD — gethomepage Theme
+# Electric Feel — gethomepage Theme
 
-A responsive **Kerbal Space Program 2 (Flight HUD / VAB)** dark theme ("Electric Feel") for [gethomepage](https://gethomepage.dev/).
+A responsive, electric, minimalist dark HUD theme for [gethomepage](https://gethomepage.dev/).
 
-Features an **anti-ghosting deep space-navy canvas**, Dolphin double-frame service cards, full-width `// SECTION --------/` KSP2 headers, a zero-gap responsive telemetry + storage bar, **dynamic CPU thermal bar scaling (`0–100°C`) with color-coded thresholds**, Navball metric icons, `T+` mission-elapsed uptime formatting, and a **collapsible `HUD.LEGEND`** drawer.
+> **Design Inspiration:** Styled after the **Kerbal Space Program 2 (KSP2) Flight HUD** and an electric, minimalist dark wireframe UI — featuring an **anti-ghosting deep space-navy canvas**, double-frame service cards, full-width `// SECTION --------/` headers, a zero-gap responsive telemetry + storage bar (desktop, 24" portrait monitor, and mobile), **dynamic CPU thermal bar scaling (`0–100°C`) with color-coded thresholds**, Navball metric icons, `T+` mission-elapsed uptime formatting, and a **collapsible `HUD.LEGEND`** drawer.
 
 ---
 
