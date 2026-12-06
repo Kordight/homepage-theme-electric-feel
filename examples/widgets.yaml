@@ -1,0 +1,32 @@
+---
+- resources:
+    label: Telemetry
+    cpu: true
+    memory: true
+    cputemp: true
+    uptime: true
+
+- resources:
+    label: SSD /
+    disk: /
+
+# Uncomment if mounted read-only in docker-compose.yml:
+# - resources:
+#     label: Data
+#     disk: /mnt/data
+#
+# - resources:
+#     label: Backup
+#     disk: /mnt/backup
+
+- datetime:
+    text_size: sm
+    format:
+      timeZone: UTC
+      dateStyle: short
+      timeStyle: short
+      hour12: false
+
+- search:
+    provider: duckduckgo
+    target: _blank

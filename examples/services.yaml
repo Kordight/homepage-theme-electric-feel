@@ -1,0 +1,42 @@
+---
+- Infrastructure & Monitoring:
+    - Portainer:
+        icon: portainer.png
+        href: https://your-host:9443
+        description: Docker container management
+        server: my-docker
+        container: portainer
+    - Grafana:
+        icon: grafana.png
+        href: http://your-host:3001
+        description: System dashboards & metrics
+        server: my-docker
+        container: grafana
+    - Prometheus:
+        icon: prometheus.png
+        href: http://your-host:9090
+        description: Time-series metrics collector
+        server: my-docker
+        container: prometheus
+
+- Media & Downloads:
+    - Jellyfin:
+        icon: jellyfin.png
+        href: http://your-host:8096
+        description: Self-hosted media server
+        server: my-docker
+        container: jellyfin
+    - Immich:
+        icon: immich.png
+        href: http://your-host:2283
+        description: Photo library & backup
+        server: my-docker
+        container: immich_server
+
+- Tools & Projects:
+    - Forgejo:
+        icon: forgejo.png
+        href: http://your-host:3003
+        description: Self-hosted Git forge
+        server: my-docker
+        container: forgejo

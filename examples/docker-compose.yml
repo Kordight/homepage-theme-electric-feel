@@ -1,0 +1,16 @@
+services:
+  homepage:
+    container_name: homepage
+    image: ghcr.io/gethomepage/homepage:latest
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=localhost:3000,192.168.1.10:3000
+    ports:
+      - "3000:3000/tcp"
+    volumes:
+      - ./config:/app/config
+      - ./fonts:/app/public/fonts:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Optional read-only mounts for extra storage widgets:
+      # - /mnt/data:/mnt/data:ro
+      # - /mnt/backup:/mnt/backup:ro
+    restart: unless-stopped

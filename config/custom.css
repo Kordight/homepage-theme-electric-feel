@@ -1,0 +1,577 @@
+/* ==========================================================================
+ * KSP2 Flight HUD — gethomepage Custom Theme ("Electric Feel" + Responsive)
+ * Anti-Ghosting Deep Space-Navy + Dolphin Double-Frame + Navball Accents
+ * ========================================================================== */
+
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('/fonts/DepartureMono-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ksp-void:            #060911;
+  --ksp-view:            #0c1019;
+  --ksp-input:           #090e1a;
+  --ksp-header:          #10141f;
+  --ksp-window:          #141824;
+  --ksp-button:          #1c2234;
+  --ksp-hover:           #182442;
+  --ksp-track:           #101b2e;
+
+  --ksp-border-outer:    #5266a8;
+  --ksp-border-inner:    #2c3757;
+  --ksp-border-subtle:   #1f325c;
+  --ksp-dash:            #374469;
+  --ksp-dots:            #46588c;
+  --ksp-corner-tick:     #78b4ff;
+
+  --ksp-cobalt:          #5a72f2;
+  --ksp-blue:            #4f8ef7;
+  --ksp-cyan:            #5ec4f2;
+  --ksp-green:           #2ce86e;
+  --ksp-green-bar:       #12e064;
+  --ksp-yellow:          #c8d65a;
+  --ksp-amber:           #e09a4b;
+  --ksp-magenta:         #d95cc6;
+  --ksp-red:             #f05252;
+
+  --ksp-text:            #e6eefc;
+  --ksp-text-body:       #dce6f7;
+  --ksp-text-secondary:  #9cb4e8;
+  --ksp-text-muted:      #6b80a6;
+
+  --ksp-font-hud:        'Departure Mono', 'JetBrains Mono', monospace;
+}
+
+/* --- 1. Anti-Ghosting Deep HUD Canvas + Subtle Electric Dot-Matrix --- */
+html,
+body,
+#__next,
+#page_wrapper,
+#inner_wrapper {
+  background-color: var(--ksp-view) !important;
+  color: var(--ksp-text-body) !important;
+  font-family: var(--ksp-font-hud) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(90, 114, 242, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 82% 8%, rgba(79, 142, 247, 0.08) 0%, transparent 40%),
+    radial-gradient(rgba(90, 114, 242, 0.14) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 16px 16px !important;
+  background-attachment: fixed !important;
+}
+
+* {
+  font-family: var(--ksp-font-hud) !important;
+}
+
+/* --- 2. Top Telemetry Bar & Responsive Zero-Gap Grid (#information-widgets) --- */
+#information-widgets {
+  background: rgba(8, 12, 22, 0.92) !important;
+  border: 1px solid var(--ksp-border-outer) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 6px rgba(2, 5, 12, 0.28), inset 0 1px 0 rgba(120, 180, 255, 0.14) !important;
+  padding: 10px 12px 12px !important;
+  margin-bottom: 12px !important;
+  position: relative;
+}
+
+#information-widgets::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--ksp-dots) 0 1px, transparent 1px 4px);
+}
+
+#widgets-wrap {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+
+/* Row 1: Telemetry + 3 Disks fill full width seamlessly (zero awkward gaps!) */
+#widgets-wrap > .widget-container {
+  background: var(--ksp-window) !important;
+  border: 1px solid var(--ksp-border-inner) !important;
+  border-radius: 4px !important;
+  padding: 6px 12px !important;
+  margin: 0 !important;
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#widgets-wrap > .widget-container:hover {
+  border-color: var(--ksp-border-outer) !important;
+  box-shadow: 0 0 10px rgba(90, 114, 242, 0.18) !important;
+}
+
+/* Center internal metrics cleanly inside each box */
+#widgets-wrap > .widget-container > div:first-child {
+  justify-content: space-around !important;
+  gap: 6px 14px !important;
+  width: 100% !important;
+}
+
+#widgets-wrap .information-widget-resource {
+  margin-right: 0 !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+
+/* Row 2: #information-widgets-right holds Datetime + Search cleanly with ZERO double borders */
+#information-widgets-right {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+
+#information-widgets-right > .information-widget-datetime {
+  flex: 0 0 auto !important;
+  min-width: 185px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--ksp-window) !important;
+  border: 1px solid var(--ksp-border-inner) !important;
+  border-radius: 4px !important;
+  padding: 6px 14px !important;
+  margin: 0 !important;
+  color: var(--ksp-cyan) !important;
+  font-weight: 700 !important;
+}
+
+#information-widgets-right > .information-widget-search,
+#information-widgets-right > div:has(form.information-widget-form) {
+  flex: 1 1 320px !important;
+  background: var(--ksp-window) !important;
+  border: 1px solid var(--ksp-border-inner) !important;
+  border-radius: 4px !important;
+  padding: 6px 10px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 767px) {
+  #information-widgets {
+    margin: 12px 12px 8px !important;
+    padding: 8px !important;
+  }
+  #widgets-wrap > .widget-container,
+  #information-widgets-right > .information-widget-datetime,
+  #information-widgets-right > .information-widget-search,
+  #information-widgets-right > div:has(form.information-widget-form) {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* Navball Icon Color Coding (set reliably via data-ksp-metric in custom.js) */
+.information-widget-resource[data-ksp-metric="cpu"] .resource-icon {
+  color: var(--ksp-blue) !important;
+  filter: drop-shadow(0 0 4px rgba(79, 142, 247, 0.55));
+}
+.information-widget-resource[data-ksp-metric="mem"] .resource-icon {
+  color: var(--ksp-magenta) !important;
+  filter: drop-shadow(0 0 4px rgba(217, 92, 198, 0.55));
+}
+.information-widget-resource[data-ksp-metric="up"] .resource-icon {
+  color: var(--ksp-green) !important;
+  filter: drop-shadow(0 0 4px rgba(44, 232, 110, 0.55));
+}
+.information-widget-resource[data-ksp-metric="disk"] .resource-icon {
+  color: var(--ksp-yellow) !important;
+  filter: drop-shadow(0 0 4px rgba(200, 214, 90, 0.45));
+}
+
+/* Dynamic Thermal Icon Color on TEMP widget */
+.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="ok"] .resource-icon {
+  color: var(--ksp-green) !important;
+  filter: drop-shadow(0 0 4px rgba(44, 232, 110, 0.55));
+}
+.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="warm"] .resource-icon {
+  color: var(--ksp-yellow) !important;
+  filter: drop-shadow(0 0 4px rgba(200, 214, 90, 0.6));
+}
+.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="warn"] .resource-icon {
+  color: var(--ksp-amber) !important;
+  filter: drop-shadow(0 0 5px rgba(224, 154, 75, 0.7));
+}
+.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="crit"] .resource-icon {
+  color: var(--ksp-red) !important;
+  filter: drop-shadow(0 0 6px rgba(240, 82, 82, 0.85));
+}
+
+/* Widget sub-labels (Telemetry / SSD / / IronWolf / Backup) */
+#widgets-wrap > .widget-container > div.text-center,
+#widgets-wrap > .widget-container > div:last-child:not(:first-child) {
+  color: var(--ksp-text-secondary) !important;
+  text-transform: uppercase;
+  font-size: 10px !important;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* Stepped-pixel progress bars with dynamic KSP2 threshold colors */
+.resource-usage {
+  background: var(--ksp-track) !important;
+  border: 1px solid var(--ksp-border-subtle) !important;
+  border-radius: 2px !important;
+  height: 5px !important;
+  overflow: hidden !important;
+}
+
+.resource-usage > div {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ksp-green-bar) 0 5px,
+    rgba(6, 9, 17, 0.65) 5px 7px
+  ) !important;
+  box-shadow: 0 0 6px rgba(18, 224, 100, 0.45) !important;
+  border-radius: 1px !important;
+  transition: width 300ms ease, box-shadow 250ms ease;
+}
+
+.information-widget-resource[data-ksp-level="warm"] .resource-usage > div {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ksp-yellow) 0 5px,
+    rgba(6, 9, 17, 0.65) 5px 7px
+  ) !important;
+  box-shadow: 0 0 6px rgba(200, 214, 90, 0.55) !important;
+}
+
+.information-widget-resource[data-ksp-level="warn"] .resource-usage > div {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ksp-amber) 0 5px,
+    rgba(6, 9, 17, 0.65) 5px 7px
+  ) !important;
+  box-shadow: 0 0 7px rgba(224, 154, 75, 0.65) !important;
+}
+
+.information-widget-resource[data-ksp-level="crit"] .resource-usage > div {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ksp-red) 0 5px,
+    rgba(6, 9, 17, 0.65) 5px 7px
+  ) !important;
+  box-shadow: 0 0 8px rgba(240, 82, 82, 0.8) !important;
+}
+
+/* Search Input Styling */
+.information-widget-search input,
+.information-widget-form input {
+  background: var(--ksp-input) !important;
+  border: 1px solid var(--ksp-border-inner) !important;
+  border-radius: 2px !important;
+  color: var(--ksp-text) !important;
+}
+
+.information-widget-search input:focus,
+.information-widget-form input:focus {
+  border-color: var(--ksp-corner-tick) !important;
+  box-shadow: 0 0 0 1px rgba(120, 180, 255, 0.35), 0 0 10px rgba(90, 114, 242, 0.25) !important;
+  outline: none !important;
+}
+
+/* --- 3. KSP2 Section Headers: FULL WIDTH (Fix Ghost Collapse Chevron SVG!) --- */
+.services-group button.group > svg.ml-auto,
+.services-group button.group > svg:last-child,
+button.group > svg.opacity-0.ml-auto {
+  display: none !important;
+}
+
+.services-group button.group {
+  width: 100% !important;
+  padding-right: 0 !important;
+}
+
+.service-group-name,
+.bookmark-group-name {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  flex: 1 1 100% !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.07em !important;
+  color: var(--ksp-text) !important;
+  padding-bottom: 6px !important;
+  border-bottom: 1px dotted var(--ksp-dots) !important;
+}
+
+.service-group-name::before,
+.bookmark-group-name::before {
+  content: "//";
+  color: var(--ksp-cobalt);
+  text-shadow: 0 0 6px rgba(90, 114, 242, 0.55);
+  font-weight: 700;
+}
+
+.service-group-name::after,
+.bookmark-group-name::after {
+  content: "/";
+  flex: 1;
+  text-align: right;
+  font-size: 11px;
+  color: var(--ksp-corner-tick);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ksp-dash) 0 4px,
+    transparent 4px 8px
+  ) left center / calc(100% - 14px) 1px no-repeat;
+}
+
+/* --- 4. Dolphin Double-Frame Service Cards & Electric Hover --- */
+.service-card,
+.bookmark > a {
+  background-color: rgba(20, 24, 36, 0.94) !important;
+  border: 1px solid var(--ksp-border-outer) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 6px rgba(2, 5, 12, 0.26), inset 0 0 0 1px rgba(44, 55, 87, 0.55) !important;
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 120ms ease !important;
+  position: relative;
+}
+
+.service-card:hover,
+.bookmark > a:hover {
+  background-color: var(--ksp-hover) !important;
+  background-image: radial-gradient(rgba(90, 114, 242, 0.22) 1px, transparent 1px) !important;
+  background-size: 4px 4px !important;
+  border-color: var(--ksp-corner-tick) !important;
+  box-shadow: 0 2px 12px rgba(90, 114, 242, 0.28), inset 0 0 0 1px rgba(120, 180, 255, 0.22) !important;
+  transform: translateY(-1px);
+}
+
+.service-name {
+  color: var(--ksp-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em;
+}
+
+.service-description,
+.bookmark-description {
+  color: var(--ksp-text-secondary) !important;
+  font-size: 11px !important;
+}
+
+/* Service widget recessed inner LCD well (Pi-hole / qBittorrent stats) */
+.service-card .bg-theme-200\/50,
+.service-card .dark\:bg-theme-900\/20 {
+  background: var(--ksp-view) !important;
+  border: 1px solid var(--ksp-border-inner) !important;
+  border-radius: 2px !important;
+}
+
+/* --- 5. Electric Status Dots (Cleanly spaced, zero overlap) --- */
+.service-tags .bg-emerald-500,
+.service-tags .bg-emerald-400 {
+  background-color: var(--ksp-green) !important;
+  box-shadow: 0 0 7px rgba(44, 232, 110, 0.8) !important;
+}
+
+.service-tags .bg-orange-400,
+.service-tags .bg-amber-400,
+.service-tags .bg-yellow-400 {
+  background-color: var(--ksp-amber) !important;
+  box-shadow: 0 0 6px rgba(224, 154, 75, 0.7) !important;
+}
+
+.service-tags .bg-rose-500,
+.service-tags .bg-red-500 {
+  background-color: var(--ksp-red) !important;
+  box-shadow: 0 0 7px rgba(240, 82, 82, 0.8) !important;
+}
+
+/* --- 6. Bookmarks --- */
+.bookmark-icon {
+  background: var(--ksp-void) !important;
+  border-right: 1px solid var(--ksp-border-inner) !important;
+  border-radius: 3px 0 0 3px !important;
+  color: var(--ksp-cyan) !important;
+  font-weight: 700 !important;
+}
+
+.bookmark-name {
+  color: var(--ksp-text) !important;
+}
+
+/* --- 7. Collapsible KSP2 HUD Color Legend Box (<details>, injected by custom.js) --- */
+#ksp2-hud-legend {
+  margin: 12px 20px 0;
+  padding: 8px 14px;
+  background: rgba(14, 19, 32, 0.94);
+  border: 1px solid var(--ksp-border-outer);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(2, 5, 12, 0.24), inset 0 0 0 1px rgba(44, 55, 87, 0.45);
+  font-size: 11px;
+  color: var(--ksp-text-secondary);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+#ksp2-hud-legend:hover {
+  border-color: var(--ksp-corner-tick);
+}
+
+@media (min-width: 640px) {
+  #ksp2-hud-legend {
+    margin: 10px 36px 0;
+  }
+}
+
+#ksp2-hud-legend summary.ksp-legend-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ksp-text);
+  margin: 0;
+  padding: 0;
+}
+
+#ksp2-hud-legend summary.ksp-legend-title::-webkit-details-marker {
+  display: none;
+}
+
+#ksp2-hud-legend .ksp-legend-caret::before {
+  content: "▸";
+  color: var(--ksp-corner-tick);
+  font-size: 12px;
+  display: inline-block;
+  width: 10px;
+}
+
+#ksp2-hud-legend[open] .ksp-legend-caret::before {
+  content: "▾";
+  color: var(--ksp-green);
+}
+
+#ksp2-hud-legend[open] summary.ksp-legend-title {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dotted var(--ksp-dots);
+}
+
+#ksp2-hud-legend summary.ksp-legend-title > span:last-child::before {
+  content: "// ";
+  color: var(--ksp-cobalt);
+}
+
+#ksp2-hud-legend summary.ksp-legend-title::after {
+  content: "/";
+  flex: 1;
+  text-align: right;
+  color: var(--ksp-corner-tick);
+  background: repeating-linear-gradient(90deg, var(--ksp-dash) 0 4px, transparent 4px 8px) left center / calc(100% - 14px) 1px no-repeat;
+}
+
+#ksp2-hud-legend .ksp-legend-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+}
+
+#ksp2-hud-legend .ksp-legend-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+#ksp2-hud-legend .ksp-legend-cat {
+  color: var(--ksp-text-muted);
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+#ksp2-hud-legend .ksp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ksp-text-body);
+  font-size: 10.5px;
+}
+
+#ksp2-hud-legend .ksp-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(6, 9, 17, 0.32) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(6, 9, 17, 0.32) 0 1px, transparent 1px 3px);
+}
+
+/* --- 8. KSP2 Cobalt Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ksp-view);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ksp-cobalt);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ksp-corner-tick);
+}

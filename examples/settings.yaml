@@ -1,0 +1,19 @@
+---
+title: Homelab HUD
+theme: dark
+color: slate
+headerStyle: boxedWidgets
+statusStyle: dot
+hideVersion: true
+language: en
+
+layout:
+  Infrastructure & Monitoring:
+    style: row
+    columns: 3
+  Media & Downloads:
+    style: row
+    columns: 3
+  Tools & Projects:
+    style: row
+    columns: 3
