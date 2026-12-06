@@ -196,6 +196,19 @@ body {
   margin: 0 !important;
 }
 
+/* Portrait 24" monitor & medium screens (768px–1359px, e.g. 1080x1920):
+   Row 1 = full-width Telemetry, Row 2 = 3 equal HDD/SSD columns, Row 3 = Clock + Search */
+@media (min-width: 768px) and (max-width: 1359px) {
+  #widgets-wrap > .widget-container:first-child {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+  #widgets-wrap > .widget-container:not(:first-child) {
+    flex: 1 1 calc(33.333% - 8px) !important;
+    min-width: 180px !important;
+  }
+}
+
 @media (max-width: 767px) {
   #information-widgets {
     margin: 12px 12px 8px !important;
