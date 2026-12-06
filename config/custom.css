@@ -1,6 +1,7 @@
 /* ==========================================================================
- * KSP2 Flight HUD — gethomepage Custom Theme ("Electric Feel" + Responsive)
- * Anti-Ghosting Deep Space-Navy + Dolphin Double-Frame + Navball Accents
+ * Electric Feel — gethomepage Theme (config/custom.css)
+ * Anti-Ghosting Deep Space-Navy + Double-Frame Wireframe HUD + Pixel-Dotted Bars
+ * Cohesive companion theme to forgejo-theme-electric-feel
  * ========================================================================== */
 
 @font-face {
@@ -35,86 +36,167 @@
   font-display: swap;
 }
 
-:root {
-  --ksp-void:            #060911;
-  --ksp-view:            #0c1019;
-  --ksp-input:           #090e1a;
-  --ksp-header:          #10141f;
-  --ksp-window:          #141824;
-  --ksp-button:          #1c2234;
-  --ksp-hover:           #182442;
-  --ksp-track:           #101b2e;
-
-  --ksp-border-outer:    #5266a8;
-  --ksp-border-inner:    #2c3757;
-  --ksp-border-subtle:   #1f325c;
-  --ksp-dash:            #374469;
-  --ksp-dots:            #46588c;
-  --ksp-corner-tick:     #78b4ff;
-
-  --ksp-cobalt:          #5a72f2;
-  --ksp-blue:            #4f8ef7;
-  --ksp-cyan:            #5ec4f2;
-  --ksp-green:           #2ce86e;
-  --ksp-green-bar:       #12e064;
-  --ksp-yellow:          #c8d65a;
-  --ksp-amber:           #e09a4b;
-  --ksp-magenta:         #d95cc6;
-  --ksp-red:             #f05252;
-
-  --ksp-text:            #e6eefc;
-  --ksp-text-body:       #dce6f7;
-  --ksp-text-secondary:  #9cb4e8;
-  --ksp-text-muted:      #6b80a6;
-
-  --ksp-font-hud:        'Departure Mono', 'JetBrains Mono', monospace;
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/JetBrainsMono-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
 }
 
-/* --- 1. Anti-Ghosting Deep HUD Canvas + Subtle Electric Dot-Matrix --- */
+:root {
+  color-scheme: dark;
+  accent-color: #5a72f2;
+
+  /* --- Electric Feel Master Tokens (Parity with Forgejo Electric Feel) --- */
+  --ef-void:            #060911;
+  --ef-view:            #0c1019;
+  --ef-code:            #080c15;
+  --ef-gutter:          #0e1320;
+  --ef-input:           #090e1a;
+  --ef-header:          #10141f;
+  --ef-footer:          #0d121d;
+  --ef-window:          #141824;
+  --ef-button:          #1c2234;
+  --ef-hover:           #16223d;
+  --ef-track:           #101b2e;
+
+  --ef-border-outer:    #5266a8;
+  --ef-border-inner:    #2c3757;
+  --ef-border-subtle:   #1b243b;
+  --ef-dash:            #374469;
+  --ef-double-dash:     #3f5594;
+  --ef-dots:            #46588c;
+  --ef-checker:         #3d5ba8;
+  --ef-corner-tick:     #78b4ff;
+
+  --ef-cobalt:          #5a72f2;
+  --ef-cobalt-deep:     #364596;
+  --ef-blue:            #4f8ef7;
+  --ef-cyan:            #5ec4f2;
+  --ef-green:           #2ce86e;
+  --ef-green-bar:       #12e064;
+  --ef-green-soft:      #4ee87a;
+  --ef-yellow:          #c8d65a;
+  --ef-amber:           #e09a4b;
+  --ef-magenta:         #d95cc6;
+  --ef-red:             #f05252;
+  --ef-red-overload:    #cc1c1c;
+
+  --ef-text:            #e6eefc;
+  --ef-text-body:       #dce6f7;
+  --ef-text-secondary:  #9cb4e8;
+  --ef-text-muted:      #7d94bc;
+  --ef-text-on-green:   #05130a;
+
+  --ef-font-hud:        'Departure Mono', 'JetBrains Mono', monospace;
+  --ef-font-mono:       'JetBrains Mono', 'Departure Mono', monospace;
+}
+
+/* ==========================================================================
+ * 1. Global Anti-Ghosting Space-Navy Canvas & Typography
+ * ========================================================================== */
 html,
 body,
 #__next,
 #page_wrapper,
 #inner_wrapper {
-  background-color: var(--ksp-view) !important;
-  color: var(--ksp-text-body) !important;
-  font-family: var(--ksp-font-hud) !important;
+  background-color: var(--ef-view) !important;
+  color: var(--ef-text-body) !important;
+  font-family: var(--ef-font-hud) !important;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.015em;
 }
 
+#inner_wrapper > div:first-child {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 body {
   background-image:
-    radial-gradient(circle at 18% 0%, rgba(90, 114, 242, 0.11) 0%, transparent 45%),
-    radial-gradient(circle at 82% 8%, rgba(79, 142, 247, 0.08) 0%, transparent 40%),
-    radial-gradient(rgba(90, 114, 242, 0.14) 1px, transparent 1px) !important;
+    radial-gradient(circle at 18% 0%, rgba(90, 114, 242, 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 82% 8%, rgba(79, 142, 247, 0.07) 0%, transparent 40%),
+    radial-gradient(rgba(90, 114, 242, 0.12) 1px, transparent 1px) !important;
   background-size: 100% 100%, 100% 100%, 16px 16px !important;
   background-attachment: fixed !important;
 }
 
 * {
-  font-family: var(--ksp-font-hud) !important;
+  font-family: var(--ef-font-hud) !important;
 }
 
-/* --- 2. Top Telemetry Bar & Responsive Zero-Gap Grid (#information-widgets) --- */
+code,
+pre,
+.font-mono {
+  font-family: var(--ef-font-mono) !important;
+}
+
+::selection {
+  background: rgba(90, 114, 242, 0.36);
+  color: var(--ef-text);
+}
+
+/* Dashed HUD Keyboard Focus Rings */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[role="tab"]:focus-visible {
+  outline: 2px dashed var(--ef-corner-tick) !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+ * 2. Top Telemetry Deck (#information-widgets)
+ *    Corner Ticks + Double-Frame Boxes + 2-Row Pixel Checkerboard Bottom Strip
+ * ========================================================================== */
 #information-widgets {
-  background: rgba(8, 12, 22, 0.92) !important;
-  border: 1px solid var(--ksp-border-outer) !important;
+  background: rgba(10, 14, 24, 0.94) !important;
+  border: 1px solid var(--ef-border-outer) !important;
   border-radius: 4px !important;
-  box-shadow: 0 2px 6px rgba(2, 5, 12, 0.28), inset 0 1px 0 rgba(120, 180, 255, 0.14) !important;
-  padding: 10px 12px 12px !important;
+  box-shadow:
+    0 2px 8px rgba(2, 5, 12, 0.32),
+    inset 0 1px 0 rgba(120, 180, 255, 0.14) !important;
+  padding: 12px 12px 22px !important;
   margin-bottom: 12px !important;
   position: relative;
 }
 
+/* Bright 8x1px / 1x8px HUD Corner Ticks */
+#information-widgets::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 4px 0 / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 0 4px / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) calc(100% - 4px) 0 / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 100% 4px / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 4px 100% / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 0 calc(100% - 4px) / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) calc(100% - 4px) 100% / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 100% calc(100% - 4px) / 1px 8px no-repeat;
+}
+
+/* Dotted Divider + 2-Row Cobalt Pixel Checkerboard Bottom Strip */
 #information-widgets::after {
   content: "";
   position: absolute;
   left: 10px;
   right: 10px;
-  bottom: 2px;
-  height: 1px;
-  background: repeating-linear-gradient(90deg, var(--ksp-dots) 0 1px, transparent 1px 4px);
+  bottom: 5px;
+  height: 10px;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ef-dots) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, var(--ef-checker) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--ef-checker) 2px 4px);
+  background-size: 100% 1px, 100% 2px, 100% 2px;
+  background-position: 0 0, 0 6px, 0 8px;
+  background-repeat: no-repeat;
 }
 
 #widgets-wrap {
@@ -126,27 +208,86 @@ body {
   width: 100% !important;
 }
 
-/* Row 1: Telemetry + 3 Disks fill full width seamlessly (zero awkward gaps!) */
+/* Row 1: Telemetry + Disk Widgets (Zero-Gap Responsive Flex) */
 #widgets-wrap > .widget-container {
-  background: var(--ksp-window) !important;
-  border: 1px solid var(--ksp-border-inner) !important;
+  background: var(--ef-window) !important;
+  border: 1px solid var(--ef-border-inner) !important;
   border-radius: 4px !important;
-  padding: 6px 12px !important;
+  box-shadow: inset 0 1px 0 rgba(120, 180, 255, 0.08) !important;
+  padding: 7px 12px 6px !important;
   margin: 0 !important;
   flex: 1 1 auto !important;
   justify-content: center !important;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
 }
 
 #widgets-wrap > .widget-container:hover {
-  border-color: var(--ksp-border-outer) !important;
-  box-shadow: 0 0 10px rgba(90, 114, 242, 0.18) !important;
+  border-color: var(--ef-border-outer) !important;
+  box-shadow: 0 0 10px rgba(90, 114, 242, 0.20), inset 0 1px 0 rgba(120, 180, 255, 0.14) !important;
 }
 
-/* Center internal metrics cleanly inside each box */
+/* Warning / Critical Telemetry Container Hazard Top Rail */
+#widgets-wrap > .widget-container[data-ef-alert="warn"] {
+  border-color: rgba(224, 154, 75, 0.65) !important;
+  padding-top: 10px !important;
+  background-image: repeating-linear-gradient(-45deg, rgba(224, 154, 75, 0.34) 0 6px, rgba(20, 24, 36, 0.92) 6px 12px) !important;
+  background-size: 100% 4px !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+}
+
+#widgets-wrap > .widget-container[data-ef-alert="warn"] > div:last-child:not(:first-child) {
+  border-top-color: rgba(224, 154, 75, 0.40) !important;
+  color: var(--ef-amber) !important;
+}
+
+#widgets-wrap > .widget-container[data-ef-alert="crit"],
+#widgets-wrap > .widget-container:has(.information-widget-error) {
+  background-color: #180a10 !important;
+  border-color: rgba(240, 82, 82, 0.78) !important;
+  padding-top: 10px !important;
+  background-image: repeating-linear-gradient(-45deg, rgba(240, 82, 82, 0.42) 0 7px, rgba(18, 8, 12, 0.92) 7px 14px) !important;
+  background-size: 100% 5px !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+}
+
+#widgets-wrap > .widget-container[data-ef-alert="crit"] > div:last-child:not(:first-child),
+#widgets-wrap > .widget-container:has(.information-widget-error) > div:last-child:not(:first-child) {
+  border-top-color: rgba(240, 82, 82, 0.40) !important;
+  color: #ff9c9c !important;
+}
+
+/* Strip nested box border on .information-widget-error inside .widget-container */
+#widgets-wrap > .widget-container .information-widget-error {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 4px !important;
+  margin: 0 !important;
+}
+
+.information-widget-error .information-widget-icon {
+  color: var(--ef-red) !important;
+  width: 1.25rem !important;
+  height: 1.25rem !important;
+  filter: drop-shadow(0 0 5px rgba(240, 82, 82, 0.65));
+}
+
+.information-widget-error .primary-text {
+  color: #ff9c9c !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Center internal resource items cleanly inside each box */
 #widgets-wrap > .widget-container > div:first-child {
   justify-content: space-around !important;
-  gap: 6px 14px !important;
+  gap: 6px 16px !important;
   width: 100% !important;
 }
 
@@ -156,7 +297,37 @@ body {
   padding-bottom: 2px !important;
 }
 
-/* Row 2: #information-widgets-right holds Datetime + Search cleanly with ZERO double borders */
+#widgets-wrap .information-widget-resource .resource-value {
+  color: var(--ef-text) !important;
+  font-weight: 700 !important;
+}
+
+#widgets-wrap .information-widget-resource .pr-1 {
+  color: var(--ef-text-secondary) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.04em;
+}
+
+/* Greeting Widget */
+.information-widget-greeting {
+  background-color: var(--ef-window) !important;
+  background-image: radial-gradient(rgba(90, 114, 242, 0.16) 1px, transparent 1px) !important;
+  background-size: 4px 4px !important;
+}
+
+.information-widget-greeting span {
+  color: var(--ef-text) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+
+.information-widget-greeting span::before {
+  content: "// ";
+  color: var(--ef-cobalt);
+}
+
+/* Row 2: #information-widgets-right holds Datetime + Search with zero double borders */
 #information-widgets-right {
   display: flex !important;
   flex-wrap: wrap !important;
@@ -173,31 +344,46 @@ body {
 
 #information-widgets-right > .information-widget-datetime {
   flex: 0 0 auto !important;
-  min-width: 185px;
+  min-width: 190px;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  background: var(--ksp-window) !important;
-  border: 1px solid var(--ksp-border-inner) !important;
+  background-color: var(--ef-window) !important;
+  background-image:
+    linear-gradient(90deg, rgba(54, 69, 150, 0.20) 0%, rgba(20, 24, 36, 0.04) 65%),
+    radial-gradient(rgba(90, 114, 242, 0.20) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 4px 4px !important;
+  border: 1px solid var(--ef-border-inner) !important;
   border-radius: 4px !important;
   padding: 6px 14px !important;
   margin: 0 !important;
-  color: var(--ksp-cyan) !important;
+}
+
+#information-widgets-right > .information-widget-datetime span {
+  color: var(--ef-cyan) !important;
   font-weight: 700 !important;
+  letter-spacing: 0.05em;
 }
 
 #information-widgets-right > .information-widget-search,
+#information-widgets-right > form.information-widget-form,
 #information-widgets-right > div:has(form.information-widget-form) {
   flex: 1 1 320px !important;
-  background: var(--ksp-window) !important;
-  border: 1px solid var(--ksp-border-inner) !important;
+  background: var(--ef-window) !important;
+  border: 1px solid var(--ef-border-inner) !important;
   border-radius: 4px !important;
   padding: 6px 10px !important;
   margin: 0 !important;
 }
 
+#information-widgets-right > .information-widget-search > div,
+#information-widgets-right > form.information-widget-form > div {
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+
 /* Portrait 24" monitor & medium screens (768px–1359px, e.g. 1080x1920):
-   Row 1 = full-width Telemetry, Row 2 = 3 equal HDD/SSD columns, Row 3 = Clock + Search */
+   Row 1 = full-width Telemetry, Row 2 = 3 equal storage columns, Row 3 = Clock + Search */
 @media (min-width: 768px) and (max-width: 1359px) {
   #widgets-wrap > .widget-container:first-child {
     flex: 1 1 100% !important;
@@ -212,136 +398,258 @@ body {
 @media (max-width: 767px) {
   #information-widgets {
     margin: 12px 12px 8px !important;
-    padding: 8px !important;
+    padding: 8px 8px 20px !important;
   }
   #widgets-wrap > .widget-container,
   #information-widgets-right > .information-widget-datetime,
   #information-widgets-right > .information-widget-search,
+  #information-widgets-right > form.information-widget-form,
   #information-widgets-right > div:has(form.information-widget-form) {
     flex: 1 1 100% !important;
     width: 100% !important;
   }
 }
 
-/* Navball Icon Color Coding (set reliably via data-ksp-metric in custom.js) */
-.information-widget-resource[data-ksp-metric="cpu"] .resource-icon {
-  color: var(--ksp-blue) !important;
+/* Telemetry Icon Color Coding (assigned deterministically via data-ef-metric in custom.js) */
+.information-widget-resource[data-ef-metric="cpu"] .resource-icon {
+  color: var(--ef-blue) !important;
   filter: drop-shadow(0 0 4px rgba(79, 142, 247, 0.55));
 }
-.information-widget-resource[data-ksp-metric="mem"] .resource-icon {
-  color: var(--ksp-magenta) !important;
+
+.information-widget-resource[data-ef-metric="mem"] .resource-icon {
+  color: var(--ef-magenta) !important;
   filter: drop-shadow(0 0 4px rgba(217, 92, 198, 0.55));
 }
-.information-widget-resource[data-ksp-metric="up"] .resource-icon {
-  color: var(--ksp-green) !important;
+
+.information-widget-resource[data-ef-metric="up"] .resource-icon {
+  color: var(--ef-green) !important;
   filter: drop-shadow(0 0 4px rgba(44, 232, 110, 0.55));
 }
-.information-widget-resource[data-ksp-metric="disk"] .resource-icon {
-  color: var(--ksp-yellow) !important;
-  filter: drop-shadow(0 0 4px rgba(200, 214, 90, 0.45));
+
+.information-widget-resource[data-ef-metric="disk"] .resource-icon {
+  color: var(--ef-yellow) !important;
+  filter: drop-shadow(0 0 4px rgba(200, 214, 90, 0.48));
 }
 
 /* Dynamic Thermal Icon Color on TEMP widget */
-.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="ok"] .resource-icon {
-  color: var(--ksp-green) !important;
+.information-widget-resource[data-ef-metric="temp"] .resource-icon,
+.information-widget-resource[data-ef-metric="temp"][data-ef-level="ok"] .resource-icon {
+  color: var(--ef-green) !important;
   filter: drop-shadow(0 0 4px rgba(44, 232, 110, 0.55));
 }
-.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="warm"] .resource-icon {
-  color: var(--ksp-yellow) !important;
+
+.information-widget-resource[data-ef-metric="temp"][data-ef-level="warm"] .resource-icon {
+  color: var(--ef-yellow) !important;
   filter: drop-shadow(0 0 4px rgba(200, 214, 90, 0.6));
 }
-.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="warn"] .resource-icon {
-  color: var(--ksp-amber) !important;
+
+.information-widget-resource[data-ef-metric="temp"][data-ef-level="warn"] .resource-icon {
+  color: var(--ef-amber) !important;
   filter: drop-shadow(0 0 5px rgba(224, 154, 75, 0.7));
 }
-.information-widget-resource[data-ksp-metric="temp"][data-ksp-level="crit"] .resource-icon {
-  color: var(--ksp-red) !important;
+
+.information-widget-resource[data-ef-metric="temp"][data-ef-level="crit"] .resource-icon {
+  color: var(--ef-red) !important;
   filter: drop-shadow(0 0 6px rgba(240, 82, 82, 0.85));
 }
 
-/* Widget sub-labels (Telemetry / SSD / / IronWolf / Backup) */
+/* Widget sub-labels (Telemetry / SSD / Data / Backup) */
 #widgets-wrap > .widget-container > div.text-center,
 #widgets-wrap > .widget-container > div:last-child:not(:first-child) {
-  color: var(--ksp-text-secondary) !important;
+  color: var(--ef-text-muted) !important;
   text-transform: uppercase;
   font-size: 10px !important;
   letter-spacing: 0.08em;
-  margin-top: 2px;
+  margin-top: 4px !important;
+  margin-left: 0 !important;
+  padding-top: 3px !important;
+  border-top: 1px dotted var(--ef-border-inner);
+  width: 100%;
+  text-align: center;
 }
 
-/* Stepped-pixel progress bars with dynamic KSP2 threshold colors */
+/* Stepped-Pixel 3x3 Matrix Progress Bars (Matching Forgejo <progress> & <stats-bar>) */
 .resource-usage {
-  background: var(--ksp-track) !important;
-  border: 1px solid var(--ksp-border-subtle) !important;
+  background-color: var(--ef-track) !important;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(90, 114, 242, 0.12) 0 1px,
+    transparent 1px 6px
+  ) !important;
+  border: 1px solid var(--ef-border-inner) !important;
   border-radius: 2px !important;
-  height: 5px !important;
+  height: 8px !important;
+  padding: 1px !important;
+  margin-top: 3px !important;
   overflow: hidden !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+  clip-path: polygon(
+    2px 0, calc(100% - 2px) 0,
+    calc(100% - 2px) 2px, 100% 2px,
+    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%,
+    2px calc(100% - 2px), 0 calc(100% - 2px),
+    0 2px, 2px 2px
+  );
 }
 
 .resource-usage > div {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--ksp-green-bar) 0 5px,
-    rgba(6, 9, 17, 0.65) 5px 7px
-  ) !important;
+  height: 100% !important;
+  background-color: var(--ef-green-bar) !important;
+  background-image:
+    linear-gradient(to bottom, rgba(230, 238, 252, 0.28) 0 1px, transparent 1px calc(100% - 1px), rgba(6, 9, 17, 0.35) calc(100% - 1px)),
+    repeating-linear-gradient(90deg, rgba(6, 9, 17, 0.34) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(6, 9, 17, 0.30) 0 1px, transparent 1px 3px) !important;
   box-shadow: 0 0 6px rgba(18, 224, 100, 0.45) !important;
   border-radius: 1px !important;
-  transition: width 300ms ease, box-shadow 250ms ease;
+  transition: width 300ms ease, box-shadow 250ms ease, background-color 250ms ease;
 }
 
-.information-widget-resource[data-ksp-level="warm"] .resource-usage > div {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--ksp-yellow) 0 5px,
-    rgba(6, 9, 17, 0.65) 5px 7px
-  ) !important;
+.information-widget-resource[data-ef-level="warm"] .resource-usage > div {
+  background-color: var(--ef-yellow) !important;
   box-shadow: 0 0 6px rgba(200, 214, 90, 0.55) !important;
 }
 
-.information-widget-resource[data-ksp-level="warn"] .resource-usage > div {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--ksp-amber) 0 5px,
-    rgba(6, 9, 17, 0.65) 5px 7px
-  ) !important;
+.information-widget-resource[data-ef-level="warn"] .resource-usage > div {
+  background-color: var(--ef-amber) !important;
   box-shadow: 0 0 7px rgba(224, 154, 75, 0.65) !important;
 }
 
-.information-widget-resource[data-ksp-level="crit"] .resource-usage > div {
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--ksp-red) 0 5px,
-    rgba(6, 9, 17, 0.65) 5px 7px
-  ) !important;
-  box-shadow: 0 0 8px rgba(240, 82, 82, 0.8) !important;
+.information-widget-resource[data-ef-level="crit"] .resource-usage > div {
+  background-color: var(--ef-red) !important;
+  box-shadow: 0 0 8px rgba(240, 82, 82, 0.80) !important;
 }
 
-/* Search Input Styling */
+/* Search Input, Provider Button, Dropdown Suggestions & Autofill Fix */
 .information-widget-search input,
 .information-widget-form input {
-  background: var(--ksp-input) !important;
-  border: 1px solid var(--ksp-border-inner) !important;
+  background-color: var(--ef-input) !important;
+  border: 1px solid var(--ef-border-inner) !important;
   border-radius: 2px !important;
-  color: var(--ksp-text) !important;
+  color: var(--ef-text) !important;
+  padding-left: 10px !important;
+  transition: border-color 130ms ease, box-shadow 130ms ease;
+}
+
+.information-widget-search input::placeholder,
+.information-widget-form input::placeholder {
+  color: var(--ef-text-muted) !important;
+  opacity: 1 !important;
 }
 
 .information-widget-search input:focus,
 .information-widget-form input:focus {
-  border-color: var(--ksp-corner-tick) !important;
-  box-shadow: 0 0 0 1px rgba(120, 180, 255, 0.35), 0 0 10px rgba(90, 114, 242, 0.25) !important;
+  border-color: var(--ef-corner-tick) !important;
+  box-shadow: 0 0 0 2px rgba(120, 180, 255, 0.30) !important;
   outline: none !important;
 }
 
-/* --- 3. KSP2 Section Headers: FULL WIDTH (Fix Ghost Collapse Chevron SVG!) --- */
+.information-widget-search input:-webkit-autofill,
+.information-widget-form input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100px #101b33 inset !important;
+  box-shadow: 0 0 0 100px #101b33 inset !important;
+  -webkit-text-fill-color: var(--ef-text) !important;
+  caret-color: var(--ef-corner-tick) !important;
+}
+
+.information-widget-form button[type="button"],
+.information-widget-search button {
+  background-color: var(--ef-button) !important;
+  border: 1px solid var(--ef-border-inner) !important;
+  border-radius: 2px !important;
+  color: var(--ef-text) !important;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.information-widget-form button[type="button"]:not(:disabled):hover,
+.information-widget-search button:not(:disabled):hover {
+  background-color: var(--ef-hover) !important;
+  border-color: var(--ef-border-outer) !important;
+}
+
+.information-widget-search [role="listbox"],
+.information-widget-form [role="listbox"] {
+  background-color: var(--ef-window) !important;
+  border: 1px solid var(--ef-border-outer) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 14px rgba(2, 5, 12, 0.55) !important;
+  color: var(--ef-text) !important;
+}
+
+.information-widget-search [role="option"]:hover,
+.information-widget-form [role="option"]:hover,
+.information-widget-search [role="option"][data-focus],
+.information-widget-form [role="option"][data-focus] {
+  background-color: var(--ef-hover) !important;
+  color: var(--ef-text) !important;
+}
+
+/* ==========================================================================
+ * 3. Multi-Tab Bar (#tabs / #myTab — Parity with Forgejo overflow-menu Tabs)
+ * ========================================================================== */
+#tabs {
+  margin-top: 10px !important;
+}
+
+#myTab {
+  background-color: var(--ef-header) !important;
+  background-image:
+    linear-gradient(180deg, rgba(54, 69, 150, 0.16) 0%, rgba(16, 20, 31, 0) 65%),
+    radial-gradient(rgba(90, 114, 242, 0.18) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 4px 4px !important;
+  border: 1px solid var(--ef-border-outer) !important;
+  border-radius: 4px !important;
+  padding: 3px !important;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(2, 5, 12, 0.26);
+}
+
+#myTab > li.tab {
+  border-radius: 2px !important;
+}
+
+#myTab button[role="tab"] {
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--ef-text-secondary) !important;
+  border: 1px solid transparent !important;
+  border-radius: 2px !important;
+  padding: 7px 14px !important;
+  margin: 0 !important;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+#myTab button[role="tab"]:hover {
+  background-color: rgba(24, 36, 66, 0.72) !important;
+  color: var(--ef-text) !important;
+}
+
+#myTab button[role="tab"][aria-selected="true"] {
+  background-color: rgba(90, 114, 242, 0.18) !important;
+  border-color: var(--ef-border-inner) !important;
+  border-bottom: 2px solid var(--ef-corner-tick) !important;
+  color: var(--ef-text) !important;
+  box-shadow: inset 0 1px 0 rgba(120, 180, 255, 0.25) !important;
+}
+
+/* ==========================================================================
+ * 4. Full-Width Section Headers (// SECTION --------/ + Double-Dashed ====)
+ * ========================================================================== */
 .services-group button.group > svg.ml-auto,
 .services-group button.group > svg:last-child,
+.bookmark-group button.group > svg.ml-auto,
+.bookmark-group button.group > svg:last-child,
 button.group > svg.opacity-0.ml-auto {
   display: none !important;
 }
 
-.services-group button.group {
+.services-group button.group,
+.bookmark-group button.group {
   width: 100% !important;
   padding-right: 0 !important;
+  cursor: pointer;
 }
 
 .service-group-name,
@@ -351,240 +659,742 @@ button.group > svg.opacity-0.ml-auto {
   gap: 8px !important;
   width: 100% !important;
   flex: 1 1 100% !important;
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
   letter-spacing: 0.07em !important;
-  color: var(--ksp-text) !important;
-  padding-bottom: 6px !important;
-  border-bottom: 1px dotted var(--ksp-dots) !important;
+  color: var(--ef-text) !important;
+  padding-bottom: 10px !important;
+  border-bottom: 0 !important;
+  /* Signature double-dashed = = = = = = divider beneath section header */
+  background-image:
+    repeating-linear-gradient(90deg, var(--ef-double-dash) 0 4px, transparent 4px 6px),
+    repeating-linear-gradient(90deg, var(--ef-double-dash) 0 4px, transparent 4px 6px) !important;
+  background-size: 100% 1px, 100% 1px !important;
+  background-position: 0 calc(100% - 3px), 0 calc(100% - 1px) !important;
+  background-repeat: no-repeat !important;
 }
 
 .service-group-name::before,
 .bookmark-group-name::before {
   content: "//";
-  color: var(--ksp-cobalt);
+  color: var(--ef-cobalt);
   text-shadow: 0 0 6px rgba(90, 114, 242, 0.55);
   font-weight: 700;
+  flex: 0 0 auto;
 }
 
 .service-group-name::after,
 .bookmark-group-name::after {
   content: "/";
-  flex: 1;
+  flex: 1 1 20px;
+  min-width: 18px;
   text-align: right;
   font-size: 11px;
-  color: var(--ksp-corner-tick);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ef-corner-tick);
   background: repeating-linear-gradient(
     90deg,
-    var(--ksp-dash) 0 4px,
+    var(--ef-dash) 0 4px,
     transparent 4px 8px
   ) left center / calc(100% - 14px) 1px no-repeat;
 }
 
-/* --- 4. Dolphin Double-Frame Service Cards & Electric Hover --- */
+/* Visual cue when a collapsible group is collapsed */
+button.group[aria-expanded="false"] .service-group-name::before,
+button.group[aria-expanded="false"] .bookmark-group-name::before {
+  color: var(--ef-amber);
+  text-shadow: 0 0 6px rgba(224, 154, 75, 0.5);
+}
+
+button.group[aria-expanded="false"] .service-group-name::after,
+button.group[aria-expanded="false"] .bookmark-group-name::after {
+  content: "+/";
+  color: var(--ef-amber);
+  background-size: calc(100% - 22px) 1px;
+}
+
+/* ==========================================================================
+ * 5. Double-Frame Service Cards, Right-Edge Status Capsules & Recessed LCD Wells
+ * ========================================================================== */
 .service-card,
 .bookmark > a {
-  background-color: rgba(20, 24, 36, 0.94) !important;
-  border: 1px solid var(--ksp-border-outer) !important;
+  background-color: rgba(20, 24, 36, 0.96) !important;
+  border: 1px solid var(--ef-border-outer) !important;
   border-radius: 4px !important;
-  box-shadow: 0 2px 6px rgba(2, 5, 12, 0.26), inset 0 0 0 1px rgba(44, 55, 87, 0.55) !important;
+  box-shadow:
+    0 2px 6px rgba(2, 5, 12, 0.28),
+    inset 0 0 0 1px rgba(44, 55, 87, 0.55),
+    inset 0 1px 0 rgba(120, 180, 255, 0.10) !important;
   transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 120ms ease !important;
   position: relative;
 }
 
+/* Signature Right-Edge Vertical Status Capsule Pill (Parity with Forgejo Cards) */
+.service-card::after,
+.bookmark > a::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--ef-cobalt);
+  opacity: 0.62;
+  pointer-events: none;
+  transition: background-color 140ms ease, box-shadow 140ms ease, opacity 140ms ease;
+}
+
+.bookmark > a::after {
+  height: 16px;
+}
+
+/* Status-aware capsule tinting via :has() */
+.service-card:has(.bg-rose-500, .bg-red-500, > details)::after {
+  background: var(--ef-red);
+  box-shadow: 0 0 7px rgba(240, 82, 82, 0.65);
+  opacity: 0.95;
+}
+
+.service-card:has(.bg-orange-400, .bg-amber-400, .bg-yellow-400)::after {
+  background: var(--ef-amber);
+  box-shadow: 0 0 6px rgba(224, 154, 75, 0.60);
+  opacity: 0.9;
+}
+
 .service-card:hover,
 .bookmark > a:hover {
-  background-color: var(--ksp-hover) !important;
-  background-image: radial-gradient(rgba(90, 114, 242, 0.22) 1px, transparent 1px) !important;
+  background-color: var(--ef-hover) !important;
+  background-image: radial-gradient(rgba(90, 114, 242, 0.20) 1px, transparent 1px) !important;
   background-size: 4px 4px !important;
-  border-color: var(--ksp-corner-tick) !important;
-  box-shadow: 0 2px 12px rgba(90, 114, 242, 0.28), inset 0 0 0 1px rgba(120, 180, 255, 0.22) !important;
+  border-color: var(--ef-corner-tick) !important;
+  box-shadow:
+    0 2px 12px rgba(90, 114, 242, 0.26),
+    inset 0 0 0 1px rgba(120, 180, 255, 0.22) !important;
   transform: translateY(-1px);
 }
 
+.service-card:hover::after,
+.bookmark > a:hover::after {
+  background: var(--ef-green);
+  box-shadow: 0 0 8px rgba(44, 232, 110, 0.65);
+  opacity: 1;
+}
+
+.service-card:has(.bg-rose-500, .bg-red-500, > details):hover::after {
+  background: var(--ef-red);
+  box-shadow: 0 0 9px rgba(240, 82, 82, 0.85);
+}
+
+.service-card:has(.bg-orange-400, .bg-amber-400, .bg-yellow-400):hover::after {
+  background: var(--ef-amber);
+  box-shadow: 0 0 9px rgba(224, 154, 75, 0.85);
+}
+
+/* Keep content cleanly clear of the right-edge capsule */
+.service-card .service-tags {
+  right: 8px !important;
+}
+
+.service-card .service-title-text {
+  padding-right: 10px;
+}
+
+.service-card .service-container {
+  padding-right: 8px !important;
+}
+
 .service-name {
-  color: var(--ksp-text) !important;
+  color: var(--ef-text) !important;
   font-weight: 700 !important;
   letter-spacing: 0.02em;
 }
 
 .service-description,
 .bookmark-description {
-  color: var(--ksp-text-secondary) !important;
+  color: var(--ef-text-secondary) !important;
   font-size: 11px !important;
 }
 
-/* Service widget recessed inner LCD well (Pi-hole / qBittorrent stats) */
+/* Recessed LCD Telemetry Wells inside Service Widgets (.service-block) */
+.service-card .service-block,
 .service-card .bg-theme-200\/50,
 .service-card .dark\:bg-theme-900\/20 {
-  background: var(--ksp-view) !important;
-  border: 1px solid var(--ksp-border-inner) !important;
+  background: var(--ef-code) !important;
+  border: 1px solid var(--ef-border-inner) !important;
   border-radius: 2px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.48) !important;
+  padding: 5px 6px !important;
+  transition: border-color 140ms ease;
 }
 
-/* --- 5. Electric Status Dots (Cleanly spaced, zero overlap) --- */
+.service-card:hover .service-block {
+  border-color: rgba(82, 102, 168, 0.65) !important;
+}
+
+.service-card .service-block-value {
+  color: var(--ef-amber) !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.02em;
+}
+
+.service-card .service-block-label {
+  color: var(--ef-text-muted) !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.07em;
+  margin-top: 2px;
+}
+
+/* Service Widget API Error Box — Diagonal Crimson Hazard Band (Fixes White/Low-Contrast Defaults) */
+.service-card:has(> details) {
+  border-color: rgba(240, 82, 82, 0.72) !important;
+}
+
+.service-card > details {
+  padding: 4px 10px 6px 4px !important;
+}
+
+.service-card > details > summary {
+  background-color: #180a10 !important;
+  border: 1px solid rgba(240, 82, 82, 0.75) !important;
+  border-radius: 2px !important;
+  color: #ff9c9c !important;
+  padding: 10px 10px 7px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-image: repeating-linear-gradient(-45deg, rgba(240, 82, 82, 0.42) 0 7px, rgba(18, 8, 12, 0.92) 7px 14px) !important;
+  background-size: 100% 4px !important;
+  background-position: 0 0 !important;
+  background-repeat: no-repeat !important;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.service-card > details > summary:hover {
+  background-color: #240e16 !important;
+  border-color: var(--ef-red) !important;
+}
+
+.service-card > details > div {
+  background-color: #0b080e !important;
+  border: 1px solid rgba(240, 82, 82, 0.45) !important;
+  border-radius: 2px !important;
+  color: #ff9c9c !important;
+  font-family: var(--ef-font-mono) !important;
+}
+
+.service-card > details > div span.text-black {
+  color: var(--ef-text) !important;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+ * 6. Status Indicators (Dots & Wireframe Status Badges)
+ * ========================================================================== */
 .service-tags .bg-emerald-500,
 .service-tags .bg-emerald-400 {
-  background-color: var(--ksp-green) !important;
-  box-shadow: 0 0 7px rgba(44, 232, 110, 0.8) !important;
+  background-color: var(--ef-green) !important;
+  box-shadow: 0 0 7px rgba(44, 232, 110, 0.80) !important;
 }
 
 .service-tags .bg-orange-400,
 .service-tags .bg-amber-400,
 .service-tags .bg-yellow-400 {
-  background-color: var(--ksp-amber) !important;
-  box-shadow: 0 0 6px rgba(224, 154, 75, 0.7) !important;
+  background-color: var(--ef-amber) !important;
+  box-shadow: 0 0 6px rgba(224, 154, 75, 0.72) !important;
 }
 
 .service-tags .bg-rose-500,
 .service-tags .bg-red-500 {
-  background-color: var(--ksp-red) !important;
-  box-shadow: 0 0 7px rgba(240, 82, 82, 0.8) !important;
+  background-color: var(--ef-red) !important;
+  box-shadow: 0 0 7px rgba(240, 82, 82, 0.85) !important;
 }
 
-/* --- 6. Bookmarks --- */
+/* Non-dot status badges (statusStyle: basic / full) */
+.service-tags .site-monitor-status:not(:has(.rounded-full)),
+.service-tags .docker-status:not(:has(.rounded-full)),
+.service-tags .ping-status:not(:has(.rounded-full)) {
+  background-color: var(--ef-void) !important;
+  border: 1px solid var(--ef-border-inner) !important;
+  border-radius: 2px !important;
+  margin-top: 6px;
+  padding: 2px 6px !important;
+}
+
+.service-tags .site-monitor-status:not(:has(.rounded-full)) > div,
+.service-tags .docker-status:not(:has(.rounded-full)) > div,
+.service-tags .ping-status:not(:has(.rounded-full)) > div {
+  font-size: 9.5px !important;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+ * 7. Bookmarks (Recessed Dot-Matrix Icon Well + Double-Frame Card)
+ * ========================================================================== */
 .bookmark-icon {
-  background: var(--ksp-void) !important;
-  border-right: 1px solid var(--ksp-border-inner) !important;
+  background-color: var(--ef-void) !important;
+  background-image: radial-gradient(rgba(90, 114, 242, 0.16) 1px, transparent 1px) !important;
+  background-size: 4px 4px !important;
+  border-right: 1px solid var(--ef-border-inner) !important;
   border-radius: 3px 0 0 3px !important;
-  color: var(--ksp-cyan) !important;
+  color: var(--ef-cyan) !important;
   font-weight: 700 !important;
+  letter-spacing: 0.04em;
+}
+
+.bookmark-text {
+  padding-right: 10px !important;
 }
 
 .bookmark-name {
-  color: var(--ksp-text) !important;
+  color: var(--ef-text) !important;
+  font-weight: 700 !important;
 }
 
-/* --- 7. Collapsible KSP2 HUD Color Legend Box (<details>, injected by custom.js) --- */
-#ksp2-hud-legend {
-  margin: 12px 20px 0;
-  padding: 8px 14px;
-  background: rgba(14, 19, 32, 0.94);
-  border: 1px solid var(--ksp-border-outer);
+.bookmark-description {
+  color: var(--ef-text-muted) !important;
+}
+
+/* ==========================================================================
+ * 8. Quicklaunch Command Palette Modal (Parity with Forgejo Native <dialog>)
+ *    Corner Ticks + Dot-Matrix Header + Double-Dashed ==== + Bottom Checker Strip
+ * ========================================================================== */
+div[role="dialog"][aria-modal="true"] > div.fixed.inset-0.bg-gray-500 {
+  background-color: rgba(4, 7, 15, 0.80) !important;
+  opacity: 1 !important;
+  backdrop-filter: blur(2px);
+}
+
+div[role="dialog"][aria-modal="true"] dialog {
+  background-color: #090d17 !important;
+  border: 1px solid var(--ef-border-outer) !important;
+  border-radius: 4px !important;
+  box-shadow:
+    0 10px 32px rgba(2, 5, 12, 0.82),
+    0 0 0 1px rgba(82, 102, 168, 0.24) !important;
+  color: var(--ef-text-body) !important;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 14px !important;
+}
+
+/* Bright 8x1px / 1x8px Corner Ticks on Quicklaunch Dialog */
+div[role="dialog"][aria-modal="true"] dialog::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background:
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 4px 0 / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 0 4px / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) calc(100% - 4px) 0 / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 100% 4px / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 4px 100% / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 0 calc(100% - 4px) / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) calc(100% - 4px) 100% / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 100% calc(100% - 4px) / 1px 8px no-repeat;
+}
+
+/* 2-Row Cobalt Pixel Checkerboard Bottom Strip on Quicklaunch Dialog */
+div[role="dialog"][aria-modal="true"] dialog::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 5px;
+  height: 4px;
+  pointer-events: none;
+  z-index: 10;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ef-checker) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--ef-checker) 2px 4px);
+  background-size: 100% 2px, 100% 2px;
+  background-position: 0 0, 0 2px;
+  background-repeat: no-repeat;
+}
+
+/* Quicklaunch Search Input Header: Cobalt Dot-Matrix + Double-Dashed ==== Divider */
+div[role="dialog"][aria-modal="true"] dialog > input[type="text"] {
+  background-color: var(--ef-window) !important;
+  background-image:
+    radial-gradient(rgba(90, 114, 242, 0.16) 1px, transparent 1px),
+    repeating-linear-gradient(90deg, var(--ef-double-dash) 0 4px, transparent 4px 6px),
+    repeating-linear-gradient(90deg, var(--ef-double-dash) 0 4px, transparent 4px 6px) !important;
+  background-size: 4px 4px, calc(100% - 16px) 1px, calc(100% - 16px) 1px !important;
+  background-position: 0 0, 8px calc(100% - 5px), 8px calc(100% - 3px) !important;
+  background-repeat: repeat, no-repeat, no-repeat !important;
+  border: 0 !important;
+  border-radius: 3px 3px 0 0 !important;
+  color: var(--ef-text) !important;
+  caret-color: var(--ef-corner-tick) !important;
+  padding: 14px 18px 18px !important;
+  font-size: 16px !important;
+}
+
+div[role="dialog"][aria-modal="true"] dialog > input[type="text"]::placeholder {
+  color: var(--ef-text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* Quicklaunch Results List */
+div[role="dialog"][aria-modal="true"] dialog > ul {
+  margin: 8px 10px 6px !important;
+  padding: 0 !important;
+}
+
+div[role="dialog"][aria-modal="true"] dialog > ul > li + li {
+  margin-top: 3px;
+}
+
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button {
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 2px !important;
+  color: var(--ef-text) !important;
+  padding: 9px 18px 9px 12px !important;
+  font-size: 14px !important;
+  position: relative;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+/* Highlighted / Active or Hovered Quicklaunch Row */
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button[class*="bg-theme-300"],
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button[class*="dark:bg-theme-700"],
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button:hover {
+  background-color: var(--ef-hover) !important;
+  background-image: radial-gradient(rgba(90, 114, 242, 0.18) 1px, transparent 1px) !important;
+  background-size: 4px 4px !important;
+  border-color: var(--ef-border-outer) !important;
+  color: var(--ef-text) !important;
+}
+
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button[class*="bg-theme-300"]::after,
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button[class*="dark:bg-theme-700"]::after,
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button:hover::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--ef-green);
+  box-shadow: 0 0 7px rgba(44, 232, 110, 0.70);
+}
+
+/* Fix WCAG AA Contrast on Quicklaunch Item Descriptions & Type Badges */
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button span.text-xs {
+  color: var(--ef-text-secondary) !important;
+  font-size: 11px !important;
+}
+
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button > div:last-child {
+  background-color: var(--ef-void) !important;
+  border: 1px solid var(--ef-border-inner) !important;
+  border-radius: 2px !important;
+  color: var(--ef-cyan) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px !important;
+  flex-shrink: 0;
+}
+
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button mark,
+div[role="dialog"][aria-modal="true"] dialog > ul > li > button .bg-theme-300\/20 {
+  background-color: rgba(90, 114, 242, 0.28) !important;
+  color: var(--ef-text) !important;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+ * 9. Collapsible HUD Color Legend (#ef-hud-legend, injected by custom.js)
+ *    Corner Ticks + Pixel Indicator Badge + Double-Dashed ==== + Checker Strip
+ * ========================================================================== */
+#ef-hud-legend {
+  margin: 14px 20px 10px;
+  padding: 9px 14px;
+  background-color: rgba(14, 19, 32, 0.96);
+  border: 1px solid var(--ef-border-outer);
   border-radius: 4px;
-  box-shadow: 0 2px 6px rgba(2, 5, 12, 0.24), inset 0 0 0 1px rgba(44, 55, 87, 0.45);
+  box-shadow:
+    0 2px 6px rgba(2, 5, 12, 0.26),
+    inset 0 0 0 1px rgba(44, 55, 87, 0.45);
   font-size: 11px;
-  color: var(--ksp-text-secondary);
+  color: var(--ef-text-secondary);
+  position: relative;
   transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 
-#ksp2-hud-legend:hover {
-  border-color: var(--ksp-corner-tick);
+#ef-hud-legend::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 4px 0 / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 0 4px / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) calc(100% - 4px) 0 / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 100% 4px / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 4px 100% / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 0 calc(100% - 4px) / 1px 8px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) calc(100% - 4px) 100% / 8px 1px no-repeat,
+    linear-gradient(var(--ef-corner-tick), var(--ef-corner-tick)) 100% calc(100% - 4px) / 1px 8px no-repeat;
+}
+
+#ef-hud-legend[open] {
+  padding-bottom: 18px;
+}
+
+#ef-hud-legend[open]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 4px;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ef-checker) 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--ef-checker) 2px 4px);
+  background-size: 100% 2px, 100% 2px;
+  background-position: 0 0, 0 2px;
+  background-repeat: no-repeat;
+}
+
+#ef-hud-legend:hover {
+  border-color: var(--ef-corner-tick);
 }
 
 @media (min-width: 640px) {
-  #ksp2-hud-legend {
-    margin: 10px 36px 0;
+  #ef-hud-legend {
+    margin: 12px 36px 12px;
   }
 }
 
-#ksp2-hud-legend summary.ksp-legend-title {
+#ef-hud-legend summary.ef-legend-title {
   display: flex;
   align-items: center;
   gap: 8px;
   list-style: none;
   cursor: pointer;
   user-select: none;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  color: var(--ksp-text);
+  color: var(--ef-text);
   margin: 0;
   padding: 0;
 }
 
-#ksp2-hud-legend summary.ksp-legend-title::-webkit-details-marker {
+#ef-hud-legend summary.ef-legend-title::-webkit-details-marker {
   display: none;
 }
 
-#ksp2-hud-legend .ksp-legend-caret::before {
+/* 10x10 Stepped Pixel Indicator Badge (Parity with Forgejo Dialog Titlebars) */
+#ef-hud-legend .ef-legend-badge {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  background: var(--ef-cobalt);
+  box-shadow: inset 2px 2px 0 rgba(230, 238, 252, 0.24), 0 0 6px rgba(90, 114, 242, 0.45);
+  clip-path: polygon(
+    2px 0, 7px 0, 7px 2px, 9px 2px,
+    9px 7px, 7px 7px, 7px 9px, 2px 9px,
+    2px 7px, 0 7px, 0 2px, 2px 2px
+  );
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+#ef-hud-legend[open] .ef-legend-badge {
+  background: var(--ef-green);
+  box-shadow: 0 0 7px rgba(44, 232, 110, 0.65);
+}
+
+#ef-hud-legend .ef-legend-caret::before {
   content: "▸";
-  color: var(--ksp-corner-tick);
+  color: var(--ef-corner-tick);
   font-size: 12px;
   display: inline-block;
   width: 10px;
 }
 
-#ksp2-hud-legend[open] .ksp-legend-caret::before {
+#ef-hud-legend[open] .ef-legend-caret::before {
   content: "▾";
-  color: var(--ksp-green);
+  color: var(--ef-green);
 }
 
-#ksp2-hud-legend[open] summary.ksp-legend-title {
-  margin-bottom: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px dotted var(--ksp-dots);
+#ef-hud-legend[open] summary.ef-legend-title {
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ef-double-dash) 0 4px, transparent 4px 6px),
+    repeating-linear-gradient(90deg, var(--ef-double-dash) 0 4px, transparent 4px 6px);
+  background-size: 100% 1px, 100% 1px;
+  background-position: 0 calc(100% - 3px), 0 calc(100% - 1px);
+  background-repeat: no-repeat;
 }
 
-#ksp2-hud-legend summary.ksp-legend-title > span:last-child::before {
+#ef-hud-legend summary.ef-legend-title > .ef-legend-label::before {
   content: "// ";
-  color: var(--ksp-cobalt);
+  color: var(--ef-cobalt);
 }
 
-#ksp2-hud-legend summary.ksp-legend-title::after {
+#ef-hud-legend summary.ef-legend-title::after {
   content: "/";
   flex: 1;
   text-align: right;
-  color: var(--ksp-corner-tick);
-  background: repeating-linear-gradient(90deg, var(--ksp-dash) 0 4px, transparent 4px 8px) left center / calc(100% - 14px) 1px no-repeat;
+  font-size: 11px;
+  color: var(--ef-corner-tick);
+  background: repeating-linear-gradient(90deg, var(--ef-dash) 0 4px, transparent 4px 8px) left center / calc(100% - 14px) 1px no-repeat;
 }
 
-#ksp2-hud-legend .ksp-legend-grid {
+#ef-hud-legend .ef-legend-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 8px 20px;
   align-items: center;
 }
 
-#ksp2-hud-legend .ksp-legend-group {
+#ef-hud-legend .ef-legend-group {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 6px 11px;
 }
 
-#ksp2-hud-legend .ksp-legend-cat {
-  color: var(--ksp-text-muted);
+#ef-hud-legend .ef-legend-cat {
+  color: var(--ef-text-muted);
   text-transform: uppercase;
   font-size: 10px;
+  font-weight: 700;
   letter-spacing: 0.06em;
 }
 
-#ksp2-hud-legend .ksp-chip {
+#ef-hud-legend .ef-chip {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--ksp-text-body);
+  color: var(--ef-text-body);
   font-size: 10.5px;
 }
 
-#ksp2-hud-legend .ksp-dot {
+#ef-hud-legend .ef-dot {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
+  border: 1px solid rgba(230, 238, 252, 0.22);
   background-image:
-    repeating-linear-gradient(90deg, rgba(6, 9, 17, 0.32) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, rgba(6, 9, 17, 0.32) 0 1px, transparent 1px 3px);
+    repeating-linear-gradient(90deg, rgba(6, 9, 17, 0.34) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, rgba(6, 9, 17, 0.34) 0 1px, transparent 1px 3px);
 }
 
-/* --- 8. KSP2 Cobalt Scrollbar --- */
+/* ==========================================================================
+ * 10. Framed HUD Footer (#footer — Parity with Forgejo footer.page-footer)
+ * ========================================================================== */
+#footer {
+  background-color: var(--ef-footer) !important;
+  border-top: 1px solid var(--ef-border-outer) !important;
+  padding: 14px 20px 16px !important;
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  #footer {
+    padding: 14px 36px 16px !important;
+  }
+}
+
+#footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--ef-dots) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+#footer #style {
+  align-items: center;
+  gap: 8px;
+}
+
+#footer #revalidate {
+  background-color: var(--ef-button) !important;
+  border: 1px solid var(--ef-border-inner) !important;
+  border-radius: 2px !important;
+  padding: 4px !important;
+  margin-right: 0 !important;
+  transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+#footer #revalidate:hover {
+  background-color: var(--ef-hover) !important;
+  border-color: var(--ef-corner-tick) !important;
+}
+
+#footer #revalidate svg {
+  color: var(--ef-text-secondary) !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+#footer #revalidate:hover svg {
+  color: var(--ef-text) !important;
+}
+
+#footer #version,
+#footer #version a,
+#footer #version span {
+  color: var(--ef-text-muted) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.03em;
+  margin-top: 4px !important;
+}
+
+#footer #version a:hover {
+  color: var(--ef-corner-tick) !important;
+}
+
+/* ==========================================================================
+ * 11. Cobalt Wireframe Scrollbar (Chromium + Firefox Parity)
+ * ========================================================================== */
+html,
+* {
+  scrollbar-color: var(--ef-cobalt) var(--ef-view);
+  scrollbar-width: thin;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--ksp-view);
+  background-color: var(--ef-view);
+  background-image: repeating-linear-gradient(180deg, var(--ef-border-inner) 0 2px, transparent 2px 5px);
+  background-position: center;
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  border-left: 1px dotted var(--ef-border-inner);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--ksp-cobalt);
+  background: var(--ef-cobalt);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ksp-corner-tick);
+  background: var(--ef-corner-tick);
 }
